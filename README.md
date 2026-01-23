@@ -1,48 +1,49 @@
-# Polkadot Frontier
+# Frontier / Polkadot EVM – EOA Check Heuristic Analysis
 
-[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/polkadot-evm/frontier/test.yml)](https://github.com/polkadot-evm/frontier/actions)
-[![Matrix](https://img.shields.io/matrix/frontier:matrix.org)](https://matrix.to/#/#frontier:matrix.org)
+This repository documents a security analysis of an EOA (Externally Owned Account)
+detection heuristic used in the Frontier EVM implementation for Polkadot-based chains.
 
-Frontier is the EVM backbone of Polkadot.
+The analysis focuses on the behavioral difference introduced by commit:
 
-## Features
+`08220304f9fd621f62efd54049a09f294a3e12cb`
+> Fix EOA check heuristics (#1655)
 
-Frontier provides a compatibility layer of EVM, so that you can run any Ethereum dapps on Polkadot, unmodified.
-Using Frontier, you get access to all the Ethereum RPC APIs you are already familiar with, and therefore you can continue to develop your dapps in your favourite Ethereum developer tools.
-As a bonus, you can even run many Ethereum L2s inside Frontier!
-For those looking to become acquainted with Frontier, consult the documentation provided [here](./docs).
-Additionally, a [template node](./template/README.md) is available to facilitate a more comprehensive technical exploration.
+---
 
-Frontier is also a migration framework.
-Besides the common strategy of direct state export/import and transaction-level replays, Frontier's Pre-Log Wrapper Block feature provides a possible method for a zero-downtime live migration.
+## 📁 Repository Structure
 
-## Development workflow
+- `01-analysis/`  
+  Technical explanation of the issue, root cause, and security implications.
 
-### Pull request
+- `02-poc/`  
+  Proof-of-concept demonstrating the edge case or attack surface.
 
-All changes (except new releases) are handled through pull requests.
+- `03-fix-verification/`  
+  Validation of the upstream fix and reasoning about its correctness.
 
-### Versioning
+---
 
-Frontier follows [Semantic Versioning](https://semver.org/).
-An unreleased crate in the repository will have the `-dev` suffix in the end, and we do rolling releases.
+## 🎯 Scope
 
-When you make a pull request against this repository, please also update the affected crates' versions, using the following rules.
-Note that the rules should be applied recursively -- if a change modifies any upper crate's dependency (even just the `Cargo.toml` file),
-then the upper crate will also need to apply those rules.
+This repository is intended for:
+- Security research
+- Audit documentation
+- Educational purposes in the Polkadot / Frontier ecosystem
 
-Additionally, if your change is notable, then you should also modify the corresponding `CHANGELOG.md` file, in the "Unreleased" section.
+No production exploit code is provided.
 
-If the affected crate already has `-dev` suffix:
+---
 
-* If your change is a patch, then you do not have to update any versions.
-* If your change introduces a new feature, please check if the local version already had its minor version bumped, if not, bump it.
-* If your change modifies the current interface, please check if the local version already had its major version bumped, if not, bump it.
+## 📌 Context
 
-If the affected crate does not yet have `-dev` suffix:
+Frontier provides Ethereum compatibility for Substrate-based chains.
+Incorrect EOA / contract classification may lead to unintended execution paths
+or bypassed security assumptions in precompile handling.
 
-* If your change is a patch, then bump the patch version, and add `-dev` suffix.
-* If your change introduces a new feature, then bump the minor version, and add `-dev` suffix.
-* If your change modifies the current interface, then bump the major version, and add `-dev` suffix.
+---
 
-If your pull request introduces a new crate, please set its version to `1.0.0-dev`.
+## ⚠️ Disclaimer
+
+This repository does **not** claim a currently exploitable vulnerability.
+It documents historical behavior and its remediation.
+
